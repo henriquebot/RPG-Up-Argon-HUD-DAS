@@ -2,7 +2,7 @@
   "id": "rpg-up-argon-hud-das",
   "title": "RPG Up · Argon HUD — DAS Bridge",
   "description": "Integration bridge between Argon Combat HUD for D&D 5e and Darshyne's Automation Suite (DAS).",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "authors": [
     {
       "name": "RPG Up",
@@ -71,5 +71,8 @@
       "name": "Português (Brasil)",
       "path": "lang/pt-BR.json"
     }
+  ],
+  "styles": [
+    "styles/bridge.css"
   ]
 }
