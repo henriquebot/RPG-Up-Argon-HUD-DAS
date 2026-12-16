@@ -1,0 +1,18 @@
+name: Validate module
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate module manifest
+        run: node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('module.json','utf8')); for (const k of ['id','title','description','version','compatibility','esmodules']) if (!m[k]) throw new Error('Missing manifest field: '+k); for (const p of m.esmodules) if (!fs.existsSync(p)) throw new Error('Missing esmodule: '+p); console.log('Manifest OK:', m.id, m.version);"
+      - name: Check JavaScript syntax
+        run: node --check scripts/main.mjs
