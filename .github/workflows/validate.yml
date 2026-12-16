@@ -12,7 +12,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate module manifest
-        run: node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('module.json','utf8')); for (const k of ['id','title','description','version','compatibility','esmodules']) if (!m[k]) throw new Error('Missing manifest field: '+k); for (const p of m.esmodules) if (!fs.existsSync(p)) throw new Error('Missing esmodule: '+p); console.log('Manifest OK:', m.id, m.version);"
+      - name: Validate manifest and referenced files
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const m = JSON.parse(fs.readFileSync('module.json', 'utf8'));
+          for (const key of ['id', 'title', 'description', 'version', 'compatibility', 'esmodules']) {
+            if (!m[key]) throw new Error('Missing manifest field: ' + key);
+          }
+          for (const file of [...(m.esmodules ?? []), ...(m.styles ?? []), ...(m.languages ?? []).map(x => x.path)]) {
+            if (!fs.existsSync(file)) throw new Error('Manifest references missing file: ' + file);
+          }
+          console.log('Manifest OK:', m.id, m.version);
+          NODE
       - name: Check JavaScript syntax
-        run: node --check scripts/main.mjs
+        run: |
+          node --check scripts/main.mjs
+          node --check scripts/argon-adapter.mjs
