@@ -1,48 +1,34 @@
 # RPG Up · Argon HUD — DAS Bridge
 
-A Foundry VTT module to integrate **Argon Combat HUD (D&D 5e)** with **Darshyne's Automation Suite (DAS)**.
-
-> **Status: early development / bootstrap.** This release validates dependencies and exposes a safe integration-ready hook. It does not yet redirect combat actions to DAS.
+Experimental Foundry VTT integration between Argon Combat HUD (D&D 5e) and Darshyne Automation Suite (DAS).
 
 ## Requirements
-
-- Foundry VTT **14**
-- D&D 5e system **6.1.0 or newer**
-- Argon Combat HUD (CORE) — `enhancedcombathud`
-- Argon Combat HUD (DND5E) — `enhancedcombathud-dnd5e`
-- DAS · Core — `dnd5e-combat`
+- Foundry VTT 14 (verified on 14.371)
+- D&D 5e system 6.1.x
+- Argon Combat HUD CORE (enhancedcombathud)
+- Argon Combat HUD D&D 5e (enhancedcombathud-dnd5e)
+- DAS Core (dnd5e-combat)
 
 ## Installation
+Install the dependencies first. In Foundry → Add-on Modules → Install Module, use:
 
-In Foundry, open **Add-on Modules → Install Module** and paste:
-
-```
 https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS/releases/latest/download/module.json
-```
 
-For development, clone this repository into your Foundry `Data/modules/` directory. The folder must be named `rpg-up-argon-hud-das`.
+## Current adapter behavior
+- Uses DAS api.ui.cell(activity) to show legality reasons and effective action cost on Argon activity buttons.
+- Uses DAS api.ui.budget(combatant) to paint action, bonus-action and reaction pips from the authoritative turn budget, including Extra Attack.
+- Tracks targeting via dnd5e-combat.targeting and use lifecycle via dnd5e-combat.usage.
+- Skips Argon preliminary target picker for DAS-backed activities to avoid competing target-selection flows. Argon still dispatches Item#use / Activity#use; DAS owns the activity lifecycle.
+- Does not manually spend actions or resources.
+- Keeps unavailable buttons clickable so DAS can display its refusal / override flow.
 
-## Compatibility note
+## Known limitations
+Experimental prototype, not production-certified. Validate attacks, Extra Attack, spell templates, multi-target spells, reactions, item-use dialogs, ammunition, and multi-activity items in a test world.
 
-DAS Core currently declares Argon Core and its D&D 5e integration as conflicting modules because both provide a combat HUD. This bridge does not silently alter DAS's manifest or suppress that warning. A coordinated compatibility change in DAS may be required before the two HUDs can be officially supported together.
+DAS Core currently declares Argon as a conflicting HUD in its manifest. This bridge does not alter the DAS repository or suppress that declaration; Foundry may still show a compatibility warning until DAS revises it.
 
-## Development principles
-
-- DAS remains the single authority for combat rules, action economy, targeting, reactions, and resource consumption.
-- Argon remains the presentation and interaction layer.
-- Prefer public APIs and documented hooks.
-- Avoid monkey-patching private methods; if unavoidable, isolate patches behind strict version checks.
-- Fail safely when dependencies or APIs are missing.
-- Never run a second automation engine for an action already handled by DAS.
-
-## Planned milestones
-
-1. Dependency and API diagnostics.
-2. Argon action dispatch through DAS.
-3. DAS-driven action economy and availability feedback.
-4. Targeting, range, AoE, and reaction flow.
-5. Resource consumption and regression tests.
+## Development
+GitHub Actions validates the manifest and JavaScript syntax. Tag a release as v<module.json version> to publish the module ZIP and manifest.
 
 ## License
-
-MIT. See [LICENSE](LICENSE).
+MIT. See LICENSE.
