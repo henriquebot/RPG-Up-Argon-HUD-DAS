@@ -1,0 +1,6 @@
+/* Presentation-only DAS state markers; buttons remain clickable for DAS refusal flow. */
+.extended-combat-hud .das-argon-unavailable { filter: grayscale(.78); opacity: .58; outline: 1px solid color-mix(in srgb, var(--color-level-error, #c94b4b) 70%, transparent); outline-offset: -2px; }
+.extended-combat-hud .das-argon-unavailable:hover { opacity: .82; }
+.extended-combat-hud .das-argon-locked::after { content: "×"; position: absolute; inset: auto 3px 3px auto; display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; color: white; background: var(--color-level-error, #a83232); font-size: .9rem; font-weight: 800; line-height: 1; pointer-events: none; }
+.extended-combat-hud .das-argon-budget-unavailable .action-pip { opacity: .38; }
+.extended-combat-hud.das-argon-targeting { --rpg-up-das-targeting: 1; }
