@@ -1,6 +1,6 @@
 # RPG Up · Argon HUD — DAS Bridge
 
-Experimental Foundry VTT integration between Argon Combat HUD (D&D 5e) and Darshyne Automation Suite (DAS).
+This Foundry VTT module connects Argon Combat HUD for D&D 5e to Darshyne Automation Suite (DAS). Argon displays the controls and DAS handles targeting, action costs, and resource use.
 
 ## Requirements
 - Foundry VTT 14 (verified on 14.371)
@@ -22,10 +22,13 @@ https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS/releases/latest/download/mod
 - Does not manually spend actions or resources.
 - Keeps unavailable buttons clickable so DAS can display its refusal / override flow.
 
-## Known limitations
-Experimental prototype, not production-certified. Validate attacks, Extra Attack, spell templates, multi-target spells, reactions, item-use dialogs, ammunition, and multi-activity items in a test world.
+## Compatibility
+In Foundry VTT 14, we verified that all ten standard action shortcuts in bridge v0.3.0 linked to the expected activities and that the **Use Feature** menu no longer duplicated the standard actions.
 
-DAS Core currently declares Argon as a conflicting HUD in its manifest. This bridge does not alter the DAS repository or suppress that declaration; Foundry may still show a compatibility warning until DAS revises it.
+DAS Core lists the original Argon HUD modules as incompatible. Foundry may still show that warning when the bridge is active.
+
+## Feedback and contributions
+Found a problem? [Open an issue](https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS/issues/new) or [submit a pull request](https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS/compare) with a fix.
 
 ## Development
 GitHub Actions validates the manifest and JavaScript syntax. Tag a release as v<module.json version> to publish the module ZIP and manifest.
