@@ -1,0 +1,75 @@
+{
+  "id": "rpg-up-argon-hud-das",
+  "title": "RPG Up · Argon HUD — DAS Bridge",
+  "description": "Integration bridge between Argon Combat HUD for D&D 5e and Darshyne's Automation Suite (DAS).",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "RPG Up",
+      "url": "https://rpgup.com.br"
+    },
+    {
+      "name": "Henrique Andrade",
+      "url": "https://github.com/henriquebot"
+    }
+  ],
+  "url": "https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS",
+  "manifest": "https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS/releases/latest/download/module.json",
+  "download": "https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS/releases/latest/download/module.zip",
+  "bugs": "https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS/issues",
+  "readme": "https://github.com/henriquebot/RPG-Up-Argon-HUD-DAS#readme",
+  "license": "https://opensource.org/license/mit",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.1.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "enhancedcombathud",
+        "type": "module",
+        "compatibility": {
+          "minimum": "3.0.4"
+        }
+      },
+      {
+        "id": "enhancedcombathud-dnd5e",
+        "type": "module",
+        "compatibility": {
+          "minimum": "4.0"
+        }
+      },
+      {
+        "id": "dnd5e-combat",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.301.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ]
+}
