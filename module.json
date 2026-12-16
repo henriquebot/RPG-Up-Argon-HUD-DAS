@@ -1,7 +1,7 @@
 {
   "id": "rpg-up-argon-hud-das",
   "title": "RPG Up · Argon HUD — DAS Bridge",
-  "description": "Integration bridge between Argon Combat HUD for D&D 5e and Darshyne's Automation Suite (DAS).",
+  "description": "Integra o Argon Combat HUD ao DAS no D&D 5e. O Argon exibe os comandos e o DAS gerencia a seleção de alvos, o custo das ações e o consumo de recursos.<br><br>Connects Argon Combat HUD to DAS for D&D 5e. Argon displays the controls and DAS handles targeting, action costs, and resource use.",
   "version": "0.3.0",
   "authors": [
     {
