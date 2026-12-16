@@ -19,13 +19,15 @@ jobs:
       - name: Validate manifest version against tag
         run: |
           node -e "const m=require('./module.json'); const tag=process.env.GITHUB_REF_NAME; if (tag !== 'v'+m.version) { console.error('Tag '+tag+' does not match module.json version '+m.version); process.exit(1); }"
-      - name: Validate JavaScript
-        run: node --check scripts/main.mjs
+      - name: Validate files and JavaScript
+        run: |
+          node --check scripts/main.mjs
+          node --check scripts/argon-adapter.mjs
+          node -e "const fs=require('node:fs'); const m=require('./module.json'); for (const p of [...m.esmodules,...(m.styles||[]),...(m.languages||[]).map(x=>x.path)]) if (!fs.existsSync(p)) throw new Error('Missing '+p)"
       - name: Package module
         run: |
-          mkdir -p dist
-          zip -r "dist/module.zip" module.json scripts lang README.md LICENSE -x "*.map"
+          zip -r module.zip module.json scripts styles lang README.md LICENSE
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/module.zip module.json --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" module.zip module.json --title "$GITHUB_REF_NAME" --generate-notes
