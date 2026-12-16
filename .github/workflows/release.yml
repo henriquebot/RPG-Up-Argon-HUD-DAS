@@ -2,8 +2,8 @@ name: Build and publish module release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+    paths: [".github/workflows/release.yml"]
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
           node-version: 22
       - name: Validate manifest version against tag
         run: |
-          node -e "const m=require('./module.json'); const tag=process.env.GITHUB_REF_NAME; if (tag !== 'v'+m.version) { console.error('Tag '+tag+' does not match module.json version '+m.version); process.exit(1); }"
+          node -e "const m=require('./module.json'); const tag='v0.3.0'; if (tag !== 'v'+m.version) { console.error('Tag '+tag+' does not match module.json version '+m.version); process.exit(1); }"
       - name: Validate files and JavaScript
         run: |
           node --check scripts/main.mjs
@@ -30,4 +30,10 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" module.zip module.json --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          gh release create v0.3.0 module.zip module.json --target "$GITHUB_SHA" --title v0.3.0 --generate-notes --latest
+          mkdir check
+          gh release download --pattern 'module.*' --dir check
+          cmp module.json check/module.json
+          cmp module.zip check/module.zip
+          unzip -p check/module.zip module.json | cmp - module.json
