@@ -2,8 +2,8 @@ name: Build and publish module release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - "release/0.2.0"
 
 permissions:
   contents: write
@@ -16,18 +16,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate manifest version against tag
-        run: |
-          node -e "const m=require('./module.json'); const tag=process.env.GITHUB_REF_NAME; if (tag !== 'v'+m.version) { console.error('Tag '+tag+' does not match module.json version '+m.version); process.exit(1); }"
-      - name: Validate files and JavaScript
+      - name: Read module version
+        id: meta
+        run: echo "version=$(node -p "require(\x27./module.json\x27).version")" >> "$GITHUB_OUTPUT"
+      - name: Validate manifest and files
         run: |
           node --check scripts/main.mjs
           node --check scripts/argon-adapter.mjs
-          node -e "const fs=require('node:fs'); const m=require('./module.json'); for (const p of [...m.esmodules,...(m.styles||[]),...(m.languages||[]).map(x=>x.path)]) if (!fs.existsSync(p)) throw new Error('Missing '+p)"
+          node -e "const fs=require(\x27node:fs\x27); const m=require(\x27./module.json\x27); for (const p of [...m.esmodules,...(m.styles||[]),...(m.languages||[]).map(x=>x.path)]) if (!fs.existsSync(p)) throw new Error(\x27Missing \x27+p)"
       - name: Package module
-        run: |
-          zip -r module.zip module.json scripts styles lang README.md LICENSE
+        run: zip -r module.zip module.json scripts styles lang README.md LICENSE
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" module.zip module.json --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "v${{ steps.meta.outputs.version }}" module.zip module.json --title "RPG Up Argon HUD DAS v${{ steps.meta.outputs.version }}" --generate-notes
